@@ -6,7 +6,7 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("yg-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})();</script>
 
 <title>Projects — Yash Goyal</title>
-<meta name="description" content="Every project by Yash Goyal: computer vision research, federated learning, semantic search, RAG systems, algorithmic trading, and earlier course and learning work.">
+<meta name="description" content="Every project by Yash Goyal: game-theoretic crowd coordination, computer vision research, federated learning, TLS and QUIC fingerprinting, semantic search, hackathon builds, merged open-source pull requests, and earlier course and learning work.">
 <link rel="canonical" href="https://yashgoyal29.in/projects/">
 <meta name="author" content="Yash Goyal">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yashgoyal29.in/projects/">
 <meta property="og:title" content="Projects — Yash Goyal">
-<meta property="og:description" content="Computer vision research, federated learning, semantic search, RAG systems and algorithmic trading.">
+<meta property="og:description" content="Crowd coordination, computer vision research, federated learning, TLS and QUIC fingerprinting, hackathon builds and open-source contributions.">
 <meta property="og:image" content="https://yashgoyal29.in/assets/img/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -40,6 +40,7 @@
       <a href="/#about">About</a>
       <a href="/#experience">Experience</a>
       <a href="/projects/" class="is-active">Work</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#skills">Skills</a>
       <a href="/#education">Education</a>
       <a href="/#contact">Contact</a>
@@ -65,7 +66,16 @@
       Back to home
     </a>
     <h1>Projects</h1>
-    <p>Everything I've built, in order of how much of it I'd defend in an interview. <span data-project-count>17</span> projects: research and semester work first, then self-directed builds, then the HTML-and-CSS years.</p>
+    <p>Everything I've built, in order of how much of it I'd defend in an interview. <span data-project-count>23</span> projects: research and semester work first, then hackathon builds and open-source contributions, then smaller course work and self-directed builds, then the HTML-and-CSS years.</p>
+
+    <nav class="jump" aria-label="Sections on this page">
+      <a href="#work">Selected work <span data-project-count="featured">5</span></a>
+      <a href="#hackathons">Hackathons <span data-project-count="hackathon">3</span></a>
+      <a href="#open-source">Open source <span data-oss-count>7</span></a>
+      <a href="#course">Course &amp; team <span data-project-count="course">5</span></a>
+      <a href="#applied">Applied ML &amp; side builds <span data-project-count="applied">6</span></a>
+      <a href="#early">Early work <span data-project-count="early">4</span></a>
+    </nav>
   </section>
 
   <section class="section wrap" id="work">
@@ -79,10 +89,32 @@
     <div class="projects" data-projects="featured"></div>
   </section>
 
-  <section class="section wrap" id="course">
+  <section class="section wrap" id="hackathons">
     <div class="section-head">
       <div class="section-head__title">
         <span class="section-head__num">02</span>
+        <h2>Hackathons</h2>
+      </div>
+      <p class="section-note">Built in a few weeks each, with a live demo, tests and a written report.</p>
+    </div>
+    <div class="cards cards--3" data-projects="hackathon"></div>
+  </section>
+
+  <section class="section wrap" id="open-source">
+    <div class="section-head">
+      <div class="section-head__title">
+        <span class="section-head__num">03</span>
+        <h2>Open source</h2>
+      </div>
+      <p class="section-note"><span data-oss-count>7</span> pull requests merged by the maintainers of sqlfluff, math.js and pylint — most of them for bugs I found and reported first.</p>
+    </div>
+    <div data-oss></div>
+  </section>
+
+  <section class="section wrap" id="course">
+    <div class="section-head">
+      <div class="section-head__title">
+        <span class="section-head__num">04</span>
         <h2>Course &amp; team projects</h2>
       </div>
       <p class="section-note">Smaller graded and group work from across the degree.</p>
@@ -93,7 +125,7 @@
   <section class="section wrap" id="applied">
     <div class="section-head">
       <div class="section-head__title">
-        <span class="section-head__num">03</span>
+        <span class="section-head__num">05</span>
         <h2>Applied ML &amp; side builds</h2>
       </div>
       <p class="section-note">Things I built to learn a technique end to end, each one deployed and usable.</p>
@@ -104,7 +136,7 @@
   <section class="section wrap" id="early">
     <div class="section-head">
       <div class="section-head__title">
-        <span class="section-head__num">04</span>
+        <span class="section-head__num">06</span>
         <h2>Early work</h2>
       </div>
     </div>
@@ -122,7 +154,7 @@
     <div class="resume-band" data-reveal>
       <div>
         <h2>Want the short version?</h2>
-        <p>The résumé covers the same work in one page, with the details that matter to a recruiter.</p>
+        <p>The résumé covers the same work in two pages, with the details that matter to a recruiter.</p>
       </div>
       <div class="hero__actions" style="margin-top:0">
         <a class="btn btn--solid" href="/assets/resume/Yash_Goyal_Resume.pdf" target="_blank" rel="noopener">

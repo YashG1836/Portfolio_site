@@ -273,6 +273,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .section-note { color: var(--ink-2); font-size: 0.9rem; max-width: 42ch; }
 
+.inline-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.inline-link:hover { text-decoration-color: currentColor; }
+
 /* --- hero ---------------------------------------------------------------- */
 
 .hero { padding-block: clamp(40px, 7vw, 80px) clamp(36px, 5vw, 56px); }
@@ -452,6 +455,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .facts dt { font-family: var(--mono); font-size: 0.705rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 .facts dd { margin: 5px 0 0; font-size: 0.98rem; font-weight: 550; letter-spacing: -0.015em; }
 .facts dd small { display: block; font-size: 0.76rem; font-weight: 400; color: var(--ink-3); letter-spacing: 0; margin-top: 2px; }
+.facts dd a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.facts dd a:hover { text-decoration-color: currentColor; }
 
 @media (min-width: 720px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -665,6 +670,169 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .card .chips { margin-top: 2px; }
 .card .links { margin-top: 6px; }
 
+.card__metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--ink);
+  border-radius: 0 6px 6px 0;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.card__metric strong {
+  font-family: var(--sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1040px) { .cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* a titled group inside a section (e.g. hackathons under selected work) */
+.subgroup { margin-top: clamp(40px, 5vw, 60px); }
+.subgroup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: 18px;
+}
+.subgroup__head h3 { font-size: 1.12rem; letter-spacing: -0.02em; }
+.subgroup__head .section-note { font-size: 0.86rem; }
+
+/* --- open source --------------------------------------------------------- */
+
+.oss__list { border-top: 1px solid var(--line); }
+
+.oss__repo {
+  display: grid;
+  gap: 12px 28px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 760px) { .oss__repo { grid-template-columns: var(--rail) minmax(0, 1fr); } }
+
+.oss__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+.oss__name svg { width: 11px; height: 11px; fill: currentColor; opacity: 0.4; transition: opacity 0.18s var(--ease); }
+.oss__name:hover svg { opacity: 0.8; }
+
+.oss__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+@media (min-width: 760px) { .oss__meta { flex-direction: column; } }
+
+.oss__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+.oss__stars svg { width: 11px; height: 11px; fill: currentColor; }
+
+.oss__prs { display: grid; gap: 16px; }
+.oss__prs li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.oss__num {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.oss__title {
+  font-size: 0.93rem;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.18s var(--ease);
+  text-wrap: pretty;
+}
+.oss__prs li:hover .oss__title { text-decoration-color: var(--line-2); }
+.oss__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+.oss__status .tag { margin-left: 0; }
+.oss__when { font-family: var(--mono); font-size: 0.72rem; }
+.oss__issue { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.oss__issue:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+.oss__review { margin-top: 28px; }
+.oss__review .mono { margin-bottom: 12px; }
+.oss__review ul {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.oss__review li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 13px 18px;
+  background: var(--paper);
+  font-size: 0.86rem;
+}
+.oss__review-repo { display: inline-flex; align-items: baseline; gap: 8px; min-width: 8.5rem; font-weight: 600; }
+.oss__review-title { flex: 1 1 260px; color: var(--ink-2); text-wrap: pretty; }
+.oss__review-nums { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 0.74rem; }
+.oss__review-nums a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.oss__review-nums a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+.oss__more { margin-top: 26px; }
+.oss__more .btn svg { width: 12px; height: 12px; }
+
+/* --- jump links (projects page) ------------------------------------------ */
+
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.jump a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.jump a span { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-3); }
+.jump a:hover { color: var(--ink); border-color: var(--ink-3); background: var(--surface-2); }
+
 /* --- projects: early work ------------------------------------------------ */
 
 .early {
@@ -866,7 +1034,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* --- print --------------------------------------------------------------- */
 
 @media print {
-  .site-head, .site-foot, .hero__actions, .hero__socials, .links, .resume-band { display: none; }
+  .site-head, .site-foot, .hero__actions, .hero__socials, .links, .resume-band, .jump, .oss__more { display: none; }
   body { background: #fff; color: #000; }
   .section { break-inside: avoid; }
 }

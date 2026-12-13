@@ -89,7 +89,7 @@
     );
   }
 
-  /* Compact card — course and applied tiers. */
+  /* Compact card — hackathon, course and applied tiers. */
   function cardHTML(p) {
     return (
       '<article class="card" id="' + slug(p.title) + '" data-reveal>' +
@@ -99,6 +99,9 @@
         "</div>" +
         (p.context ? '<p class="project__context">' + esc(p.context) + "</p>" : "") +
         (p.summary ? '<p class="card__summary">' + esc(p.summary) + "</p>" : "") +
+        (p.metric
+          ? '<p class="card__metric"><strong>' + esc(p.metric.value) + "</strong>" + esc(p.metric.label) + "</p>"
+          : "") +
         chipsHTML(p.tech) +
         linksHTML(p.links) +
       "</article>"
@@ -116,7 +119,7 @@
     );
   }
 
-  var RENDER = { featured: featuredHTML, course: cardHTML, applied: cardHTML, early: earlyHTML };
+  var RENDER = { featured: featuredHTML, hackathon: cardHTML, course: cardHTML, applied: cardHTML, early: earlyHTML };
 
   document.querySelectorAll("[data-projects]").forEach(function (mount) {
     var tier = mount.getAttribute("data-projects");
@@ -125,8 +128,90 @@
     mount.innerHTML = list.map(render).join("");
   });
 
+  /* data-project-count        -> every project
+     data-project-count="a b"  -> projects in those tiers only */
   document.querySelectorAll("[data-project-count]").forEach(function (el) {
-    el.textContent = ALL.length;
+    var tiers = (el.getAttribute("data-project-count") || "").split(/\s+/).filter(Boolean);
+    el.textContent = tiers.length
+      ? ALL.filter(function (p) { return tiers.indexOf(p.tier) !== -1; }).length
+      : ALL.length;
+  });
+
+  /* --- open source --------------------------------------------------------- */
+
+  var OSS = window.OPEN_SOURCE || { merged: [], review: [] };
+  var GH = "https://github.com/";
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z"/></svg>';
+
+  function starsHTML(stars) {
+    return stars ? '<span class="oss__stars">' + STAR + esc(stars) + "</span>" : "";
+  }
+
+  function repoHTML(r) {
+    return (
+      '<article class="oss__repo" data-reveal>' +
+        '<div class="oss__head">' +
+          '<a class="oss__name" href="' + GH + esc(r.repo) + '" target="_blank" rel="noopener">' + esc(r.name) + ICON.arrow + "</a>" +
+          '<p class="oss__meta">' + starsHTML(r.stars) + (r.about ? "<span>" + esc(r.about) + "</span>" : "") + "</p>" +
+        "</div>" +
+        '<ul class="oss__prs">' +
+          r.prs.map(function (pr) {
+            var href = GH + esc(r.repo) + "/pull/" + pr.number;
+            return (
+              "<li>" +
+                '<a class="oss__num" href="' + href + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">#' + pr.number + "</a>" +
+                "<div>" +
+                '<a class="oss__title" href="' + href + '" target="_blank" rel="noopener">' + esc(pr.title) + "</a>" +
+                '<p class="oss__status">' +
+                  '<span class="tag tag--live">Merged</span>' +
+                  (pr.merged ? '<span class="oss__when">' + esc(pr.merged) + "</span>" : "") +
+                  (pr.issue
+                    ? '<a class="oss__issue" href="' + GH + esc(r.repo) + "/issues/" + pr.issue + '" target="_blank" rel="noopener">fixes #' + pr.issue + ", which I reported</a>"
+                    : "") +
+                "</p>" +
+                "</div>" +
+              "</li>"
+            );
+          }).join("") +
+        "</ul>" +
+      "</article>"
+    );
+  }
+
+  function reviewHTML(list) {
+    if (!list || !list.length) return "";
+    return (
+      '<div class="oss__review" data-reveal>' +
+        '<p class="mono">Open, in review</p>' +
+        "<ul>" +
+          list.map(function (r) {
+            var nums = r.numbers.map(function (n) {
+              return '<a href="' + GH + esc(r.repo) + "/pull/" + n + '" target="_blank" rel="noopener">#' + n + "</a>";
+            }).join(" ");
+            return (
+              "<li>" +
+                '<span class="oss__review-repo">' + esc(r.name) + starsHTML(r.stars) + "</span>" +
+                '<span class="oss__review-title">' + esc(r.title) + "</span>" +
+                '<span class="oss__review-nums">' + nums + "</span>" +
+              "</li>"
+            );
+          }).join("") +
+        "</ul>" +
+      "</div>"
+    );
+  }
+
+  document.querySelectorAll("[data-oss]").forEach(function (mount) {
+    mount.innerHTML =
+      '<div class="oss__list">' + OSS.merged.map(repoHTML).join("") + "</div>" +
+      reviewHTML(OSS.review) +
+      (OSS.all
+        ? '<div class="oss__more"><a class="btn btn--outline" href="' + esc(OSS.all) + '" target="_blank" rel="noopener">Every merged PR on GitHub' + ICON.arrow + "</a></div>"
+        : "");
+  });
+
+  document.querySelectorAll("[data-oss-count]").forEach(function (el) {
+    el.textContent = OSS.merged.reduce(function (n, r) { return n + r.prs.length; }, 0);
   });
 
   document.querySelectorAll("[data-early-chevron]").forEach(function (el) {

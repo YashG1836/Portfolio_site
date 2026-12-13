@@ -6,7 +6,7 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("yg-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})();</script>
 
 <title>Yash Goyal — CSE undergraduate, IIT Gandhinagar</title>
-<meta name="description" content="Yash Goyal is a pre-final year Computer Science undergraduate at IIT Gandhinagar working on machine learning, computer vision and retrieval systems. Projects, experience and resume.">
+<meta name="description" content="Yash Goyal is a pre-final year Computer Science undergraduate at IIT Gandhinagar working on machine learning, multi-agent systems, computer vision and networks, with merged open-source contributions to sqlfluff, math.js and pylint. Projects, experience and resume.">
 <link rel="canonical" href="https://yashgoyal29.in/">
 <meta name="author" content="Yash Goyal">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yashgoyal29.in/">
 <meta property="og:title" content="Yash Goyal — CSE undergraduate, IIT Gandhinagar">
-<meta property="og:description" content="Machine learning, computer vision and retrieval systems. Projects, experience and resume.">
+<meta property="og:description" content="Machine learning, multi-agent systems, computer vision and networks. Projects, open-source contributions, experience and resume.">
 <meta property="og:image" content="https://yashgoyal29.in/assets/img/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/assets/css/style.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Yash Goyal","url":"https://yashgoyal29.in/","email":"mailto:yash.g@iitgn.ac.in","image":"https://yashgoyal29.in/assets/img/og-card.jpg","jobTitle":"Computer Science Undergraduate","alumniOf":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Gandhinagar"},"knowsAbout":["Machine Learning","Computer Vision","Federated Learning","Information Retrieval"],"sameAs":["https://github.com/YashG1836","https://www.linkedin.com/in/yashg1836/","https://codeforces.com/profile/yash1836_"]}
+{"@context":"https://schema.org","@type":"Person","name":"Yash Goyal","url":"https://yashgoyal29.in/","email":"mailto:yash.g@iitgn.ac.in","image":"https://yashgoyal29.in/assets/img/og-card.jpg","jobTitle":"Computer Science Undergraduate","alumniOf":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Gandhinagar"},"knowsAbout":["Machine Learning","Computer Vision","Federated Learning","Information Retrieval","Game Theory","Computer Networks","Open Source"],"sameAs":["https://github.com/YashG1836","https://www.linkedin.com/in/yashg1836/","https://codeforces.com/profile/yash1836_"]}
 </script>
 </head>
 
@@ -44,6 +44,7 @@
       <a href="/#about">About</a>
       <a href="/#experience">Experience</a>
       <a href="/#work">Work</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#skills">Skills</a>
       <a href="/#education">Education</a>
       <a href="/#contact">Contact</a>
@@ -81,7 +82,7 @@
         <h1>Yash Goyal</h1>
         <p class="hero__role">I build systems that make sense outside the screen.</p>
         <p class="hero__lead">From the first idea to the final system, I care about the details that make something actually useful.</p>
-        <p class="hero__now"><span class="hero__dot" aria-hidden="true"></span>Currently building inspection systems, privacy-preserving tools, and other things I find worth figuring out.</p>
+        <p class="hero__now"><span class="hero__dot" aria-hidden="true"></span>Joining Barclays as a Systematic Trading Intern in summer 2027. Lately: game-theoretic crowd coordination, TLS and QUIC fingerprinting, guardrails for AI agents that pay, and bug fixes in open-source tools.</p>
 
         <div class="hero__actions">
           <a class="btn btn--solid" href="/projects/">
@@ -117,8 +118,8 @@
 
     <dl class="facts">
       <div><dt>CPI</dt><dd>8.80<small>B.Tech CSE, IIT Gandhinagar</small></dd></div>
-      <div><dt>Codeforces</dt><dd>Specialist<small>max rating 1400+</small></dd></div>
-      <div><dt>DSA</dt><dd>400+<small>problems on LeetCode &amp; Codeforces</small></dd></div>
+      <div><dt>Codeforces</dt><dd>Specialist<small>max rating 1409 · 400+ problems solved</small></dd></div>
+      <div><dt>Open source</dt><dd><a href="#open-source"><span data-oss-count>7</span> merged PRs</a><small>sqlfluff · math.js · pylint</small></dd></div>
       <div><dt>JEE Advanced</dt><dd>AIR 1836<small>2024</small></dd></div>
     </dl>
   </section>
@@ -135,20 +136,24 @@
     <div class="about">
       <div class="about__prose" data-reveal>
         <p>I'm a pre-final year Computer Science undergraduate at IIT Gandhinagar. Most of my work sits where a model meets the untidy version of its problem — calibrating real fisheye lenses rather than clean datasets, or asking whether a classifier that looks accurate overall is quietly failing one group of people.</p>
-        <p>My interests are <strong>machine learning, computer vision, federated learning and competitive programming</strong>, and my coursework and projects have mostly followed them. I've built end-to-end ML and data systems: a panoramic under-vehicle surveillance pipeline using fisheye calibration and OpenPano in C++, and a federated learning framework addressing demographic bias in gender classification.</p>
-        <p>Right now I'm strengthening DSA, OOP, system design and core CS fundamentals, and I'm open to internships, research collaborations, and conversations with people working across ML and software engineering.</p>
+        <p>My interests are <strong>machine learning, multi-agent systems, computer vision and competitive programming</strong>, and my coursework and projects have mostly followed them. I've built a panoramic under-vehicle surveillance pipeline using fisheye calibration and OpenPano in C++, a federated learning framework that narrows demographic bias in gender classification, a correlated-equilibrium model of crowd congestion, and a TLS and QUIC fingerprinting toolkit in Python and C++.</p>
+        <p>I also like fixing things in tools other people depend on: I've had pull requests merged into <strong>sqlfluff, math.js and pylint</strong>, most of them for bugs I found and reported first. Right now I'm strengthening DSA, OOP, system design and core CS fundamentals, and I'm open to research collaborations and conversations with people working across ML and software engineering.</p>
         <p>Outside academics I'm a Student Guide at IITGN, helping first-year students find their footing on campus. Otherwise you'll find me on the basketball court, at a table tennis table, or in the pool — and generally up for trying something new.</p>
       </div>
 
       <aside class="now" data-reveal>
         <dl>
           <div>
+            <dt>Next</dt>
+            <dd>Systematic Trading Intern, Barclays · Summer 2027</dd>
+          </div>
+          <div>
             <dt>Currently</dt>
             <dd>DSA, OOP, system design and core CS fundamentals</dd>
           </div>
           <div>
             <dt>Working on</dt>
-            <dd>Machine learning · Computer vision · Federated learning · Competitive programming</dd>
+            <dd>Machine learning · Multi-agent systems · Networks · Open source</dd>
           </div>
           <div>
             <dt>Open to</dt>
@@ -240,24 +245,45 @@
         <span class="section-head__num">03</span>
         <h2>Selected work</h2>
       </div>
-      <p class="section-note">Five projects worth reading in full. The other twelve live on the <a href="/projects/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">projects page</a>.</p>
+      <p class="section-note"><span data-project-count="featured">Five</span> projects worth reading in full, then this semester's hackathon builds. Course work and side projects live on the <a class="inline-link" href="/projects/">projects page</a>.</p>
     </div>
 
     <div class="projects" data-projects="featured"></div>
 
+    <div class="subgroup" id="hackathons">
+      <div class="subgroup__head">
+        <h3>Hackathons</h3>
+        <p class="section-note">Built in a few weeks each, with a live demo, tests and a written report.</p>
+      </div>
+      <div class="cards cards--3" data-projects="hackathon"></div>
+    </div>
+
     <div style="margin-top:30px">
       <a class="btn btn--outline" href="/projects/">
-        All <span data-project-count>17</span> projects
+        All <span data-project-count>23</span> projects
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.6 19.6 12l-6.4 6.4-1.4-1.4 4-4H4.4v-2h11.4l-4-4 1.4-1.4Z"/></svg>
       </a>
     </div>
+  </section>
+
+  <!-- ========================== open source ========================== -->
+  <section class="section wrap" id="open-source">
+    <div class="section-head">
+      <div class="section-head__title">
+        <span class="section-head__num">04</span>
+        <h2>Open source</h2>
+      </div>
+      <p class="section-note"><span data-oss-count>7</span> pull requests merged by the maintainers of sqlfluff, math.js and pylint — most of them for bugs I found and reported first.</p>
+    </div>
+
+    <div data-oss></div>
   </section>
 
   <!-- ============================ skills ============================ -->
   <section class="section wrap" id="skills">
     <div class="section-head">
       <div class="section-head__title">
-        <span class="section-head__num">04</span>
+        <span class="section-head__num">05</span>
         <h2>Technical skills</h2>
       </div>
       <p class="section-note">Grouped by what they're for, and pointed at where I actually used them.</p>
@@ -268,7 +294,7 @@
         <p class="mono skills__label">Languages</p>
         <div>
           <div class="skills__items">
-            <span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML / CSS</span>
+            <span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">MATLAB</span><span class="chip">HTML / CSS</span>
           </div>
         </div>
       </div>
@@ -277,9 +303,29 @@
         <p class="mono skills__label">ML &amp; deep learning</p>
         <div>
           <div class="skills__items">
-            <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">Keras</span><span class="chip">CNNs</span>
+            <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">Keras</span><span class="chip">CNNs</span><span class="chip">Federated learning</span><span class="chip">Uplift modelling</span>
           </div>
-          <p class="skills__seen">Fairness in Federated Learning · Stock Price Predictor</p>
+          <p class="skills__seen">Fairness in Federated Learning · Sangam · TrueLift · Stock Price Predictor</p>
+        </div>
+      </div>
+
+      <div class="skills__row" data-reveal>
+        <p class="mono skills__label">Game theory &amp; optimisation</p>
+        <div>
+          <div class="skills__items">
+            <span class="chip">Nash &amp; correlated equilibria</span><span class="chip">Linear programming</span><span class="chip">Column generation</span><span class="chip">Regret matching</span>
+          </div>
+          <p class="skills__seen">Coordinating Crowds with Correlated Equilibrium</p>
+        </div>
+      </div>
+
+      <div class="skills__row" data-reveal>
+        <p class="mono skills__label">Networks &amp; security</p>
+        <div>
+          <div class="skills__items">
+            <span class="chip">TLS 1.3</span><span class="chip">QUIC</span><span class="chip">JA3 / JA4</span><span class="chip">Wireshark / TShark</span><span class="chip">OpenSSL</span><span class="chip">Ed25519</span>
+          </div>
+          <p class="skills__seen">TLS &amp; QUIC Fingerprinting · Mandate Guard</p>
         </div>
       </div>
 
@@ -297,9 +343,9 @@
         <p class="mono skills__label">Retrieval &amp; NLP</p>
         <div>
           <div class="skills__items">
-            <span class="chip">BERT</span><span class="chip">FAISS</span><span class="chip">HNSW</span><span class="chip">BM25</span><span class="chip">Whisper</span><span class="chip">NLTK</span>
+            <span class="chip">BERT</span><span class="chip">FAISS</span><span class="chip">HNSW</span><span class="chip">BM25</span><span class="chip">Whisper</span><span class="chip">NLTK</span><span class="chip">LLM agents / MCP</span>
           </div>
-          <p class="skills__seen">Semantic Search Engine · RAG Teaching Assistant</p>
+          <p class="skills__seen">Semantic Search Engine · RAG Teaching Assistant · Mandate Guard</p>
         </div>
       </div>
 
@@ -317,9 +363,9 @@
         <p class="mono skills__label">Tools &amp; deployment</p>
         <div>
           <div class="skills__items">
-            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Streamlit</span><span class="chip">React</span><span class="chip">Vite</span>
+            <span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">pytest</span><span class="chip">CMake</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">React</span><span class="chip">Vite</span>
           </div>
-          <p class="skills__seen">Every live demo on this site</p>
+          <p class="skills__seen">Every live demo on this site · Open-source pull requests</p>
         </div>
       </div>
     </div>
@@ -329,7 +375,7 @@
   <section class="section wrap" id="education">
     <div class="section-head">
       <div class="section-head__title">
-        <span class="section-head__num">05</span>
+        <span class="section-head__num">06</span>
         <h2>Education</h2>
       </div>
     </div>
@@ -367,11 +413,11 @@
       <p class="mono">Relevant coursework</p>
       <div class="coursework__row">
         <p class="mono">Computer science</p>
-        <p>Data Structures &amp; Algorithms · Theory of Computing · Discrete Mathematics</p>
+        <p>Data Structures &amp; Algorithms · Computer Networks · Software Tools &amp; Techniques for CSE · Theory of Computing · Discrete Mathematics</p>
       </div>
       <div class="coursework__row">
         <p class="mono">Artificial intelligence</p>
-        <p>Machine Learning · Probability, Statistics &amp; Data Visualization · Introduction to Data Science</p>
+        <p>Foundations of AI (Multi-Agent Systems) · Machine Learning · Probability, Statistics &amp; Data Visualization · Introduction to Data Science</p>
       </div>
       <div class="coursework__row">
         <p class="mono">Mathematics</p>
@@ -388,7 +434,7 @@
   <section class="section wrap" id="achievements">
     <div class="section-head">
       <div class="section-head__title">
-        <span class="section-head__num">06</span>
+        <span class="section-head__num">07</span>
         <h2>Achievements</h2>
       </div>
     </div>
@@ -401,7 +447,7 @@
             <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 5h11v11h-2V8.41L6.41 19 5 17.59 15.59 7H8V5Z"/></svg>
           </a>
         </h3>
-        <p class="award__note">Max rating 1400+, with 400+ problems solved across Codeforces and LeetCode.</p>
+        <p class="award__note">Max rating 1409, with 400+ problems solved across Codeforces and LeetCode.</p>
       </article>
 
       <article class="award" data-reveal>
@@ -440,8 +486,8 @@
   <section class="section wrap" id="resume">
     <div class="resume-band" data-reveal>
       <div>
-        <h2>The whole thing, on one page</h2>
-        <p>Same projects, same dates, same numbers — in the format a recruiter is used to reading. Updated June 2026.</p>
+        <h2>The whole thing, in two pages</h2>
+        <p>Every project, hackathon, open-source contribution and role on this site — same dates, same numbers — in the format a recruiter is used to reading. Updated December 2026.</p>
       </div>
       <a class="btn btn--solid" href="/assets/resume/Yash_Goyal_Resume.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 2v4a1 1 0 0 0 1 1h4v11H6V4h7Z"/></svg>
@@ -454,7 +500,7 @@
   <section class="section wrap" id="contact">
     <div class="section-head">
       <div class="section-head__title">
-        <span class="section-head__num">07</span>
+        <span class="section-head__num">08</span>
         <h2>Get in touch</h2>
       </div>
     </div>

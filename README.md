@@ -5,7 +5,7 @@ no build step, no dependencies. What is in the repo is exactly what gets served.
 
 ```
 .
-├── index.html              home page  (hero, about, experience, work, skills, education, achievements, contact)
+├── index.html              home page  (hero, about, experience, work, open source, skills, education, achievements, contact)
 ├── projects/index.html     the full project archive
 ├── 404.html
 ├── CNAME                   custom domain for GitHub Pages
@@ -15,7 +15,7 @@ no build step, no dependencies. What is in the repo is exactly what gets served.
     ├── css/style.css       the entire stylesheet
     ├── js/main.js          theme, nav, scroll reveal, copy-to-clipboard
     ├── js/projects.js      renders projects — you should never need to edit this
-    ├── data/projects.js    >>> ALL PROJECT CONTENT LIVES HERE <<<
+    ├── data/projects.js    >>> ALL PROJECT + OPEN-SOURCE CONTENT LIVES HERE <<<
     ├── img/                profile photo (webp + jpg), social card, app icon
     ├── resume/             the PDF résumé
     ├── reports/            project reports and posters
@@ -55,21 +55,23 @@ the home page and the projects page read from this file.
 
 ### `tier` — the only field that decides where a project shows up
 
-| `tier`       | Where it appears                                              | Layout |
-|--------------|---------------------------------------------------------------|--------|
-| `"featured"` | Home page **and** top of `/projects/`                          | Large row with highlights and metric |
-| `"course"`   | `/projects/` → "Course & team projects"                        | Compact card |
-| `"applied"`  | `/projects/` → "Applied ML & side builds"                      | Compact card |
-| `"early"`    | `/projects/` → "Early work", collapsed by default              | One line |
+| `tier`        | Where it appears                                              | Layout |
+|---------------|---------------------------------------------------------------|--------|
+| `"featured"`  | Home page **and** top of `/projects/`                          | Large row with highlights and metric |
+| `"hackathon"` | Home page (under Selected work) **and** `/projects/` → "Hackathons" | Card with metric, three across |
+| `"course"`    | `/projects/` → "Course & team projects"                        | Compact card |
+| `"applied"`   | `/projects/` → "Applied ML & side builds"                      | Compact card |
+| `"early"`     | `/projects/` → "Early work", collapsed by default              | One line |
 
 Keep `featured` to about five projects. That section is the one people actually read, and it
-stops working the moment it turns into a list.
+stops working the moment it turns into a list. When something new earns a place, move the
+weakest featured project down to `course` or `applied` rather than adding a sixth.
 
 ### The rest of the fields
 
 - **`highlights`** are only rendered for `featured`. Other tiers show `summary` alone.
-- **`metric`** renders a boxed headline number. Leave it out when there isn't a real one —
-  an empty-sounding metric is worse than none.
+- **`metric`** renders a headline number (boxed on featured rows, a slim bar on cards). Leave
+  it out when there isn't a real one — an empty-sounding metric is worse than none.
 - **`links`** is a plain list, so add as many as the project has. The first one is emphasised
   and the title links to it, so put the best link first (usually a live demo). A `.pdf` href
   automatically gets a document icon; everything else gets an external-link arrow.
@@ -79,6 +81,22 @@ stops working the moment it turns into a list.
 
 Each project automatically gets an anchor made from its title, so you can link straight to one:
 `/projects/#semantic-search-engine`.
+
+Every count on the site (the "All 23 projects" button, the jump links on `/projects/`, the
+"7 merged PRs" fact) is computed from this file, so nothing needs updating by hand.
+
+---
+
+## Adding an open-source contribution
+
+At the bottom of **`assets/data/projects.js`** is `window.OPEN_SOURCE`. It renders the
+"Open source" section on both pages.
+
+- **A PR got merged:** add `{ number, title, merged: "Mon YYYY" }` to that repository's `prs`
+  list under `merged` (copy a whole repository block for a new repo). Add `issue: <n>` when the
+  PR fixes a bug report you filed yourself; it shows as "fixes #n, which I reported".
+- **A PR is open:** add or extend an entry under `review`. Move it to `merged` once it lands.
+- `stars` is a display string (`"10k"`); refresh it occasionally.
 
 ---
 
@@ -92,7 +110,8 @@ Each project automatically gets an anchor made from its title, so you can link s
 | Education and coursework | `index.html` → `<section id="education">` |
 | Achievements | `index.html` → `<section id="achievements">` |
 | Contact links and closing note | `index.html` → `<section id="contact">` |
-| Résumé PDF | replace `assets/resume/Yash_Goyal_Resume.pdf`, keeping the filename |
+| Open-source section | `assets/data/projects.js` → `window.OPEN_SOURCE` (see above) |
+| Résumé PDF | replace `assets/resume/Yash_Goyal_Resume.pdf`, keeping the filename. It is built from the LaTeX master résumé in `~/Desktop/Yash_Resumes/Yash_Goyal_Master_Resume.tex` (`tectonic Yash_Goyal_Master_Resume.tex`, then copy the PDF here) |
 | Profile photo | see below |
 | Colours, type, spacing | the token block at the top of `assets/css/style.css` |
 

@@ -65,9 +65,14 @@
 
   /* --- active nav section ------------------------------------------------ */
 
+  /* Only links that point at this page: /#open-source on /projects/ should
+     take you home, not light up because this page also has that id. */
+  var page = function (path) { return path.replace(/index\.html$/, ""); };
+  var here = page(window.location.pathname);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav] a[href*='#']"));
   var sections = navLinks
     .map(function (link) {
+      if (page(link.pathname) !== here) return null;
       var id = link.getAttribute("href").split("#")[1];
       var el = id && document.getElementById(id);
       return el ? { link: link, el: el } : null;
