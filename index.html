@@ -38,7 +38,7 @@
 
 <header class="site-head">
   <div class="wrap site-head__bar">
-    <a class="wordmark" href="/">Yash Goyal</a>
+    <a class="wordmark" href="/"><span class="mark" data-mark aria-hidden="true"><img src="/assets/img/mark.webp" width="32" height="32" alt="" decoding="async"><canvas></canvas></span>Yash Goyal</a>
 
     <nav class="nav" id="nav" data-nav aria-label="Primary">
       <a href="/#about">About</a>
@@ -66,53 +66,67 @@
 
   <!-- ============================ hero ============================ -->
   <section class="hero wrap">
-    <div class="hero__grid">
-      <div class="hero__photo">
-        <div class="hero__frame">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/yash-400.webp 400w, /assets/img/yash-800.webp 800w" sizes="(min-width: 860px) 320px, 92px">
-            <img src="/assets/img/yash-800.jpg" width="800" height="1000" alt="Yash Goyal" fetchpriority="high" decoding="async">
-          </picture>
-          <span class="hero__veil" aria-hidden="true"></span>
+    <p class="mono hero__kicker">Pre-final year · B.Tech&nbsp;CSE · IIT&nbsp;Gandhinagar</p>
+
+    <!-- Half pen sketch, half photo. The seam follows the pointer (main.js). -->
+    <div class="split">
+      <div class="split__side split__side--l">
+        <p class="split__word">researcher</p>
+        <p class="split__desc">Machine learning, fairness and game theory: does the model work for everyone it touches?</p>
+        <p class="split__note" aria-hidden="true">min   E[ wait ]
+s.t.  E[u(follow)] &#8805; E[u(deviate)]
+gap   8.52% &#8594; 5.07%</p>
+      </div>
+      <div class="split__stage" data-split style="--split:50%">
+        <div class="split__sketch" aria-hidden="true">
+          <span class="split__paper"></span>
+          <img class="split__ink" src="/assets/img/hero/sketch.webp" width="803" height="1066" alt="" decoding="async">
         </div>
+        <img class="split__photo" src="/assets/img/hero/portrait.webp" width="502" height="666" alt="Yash Goyal" fetchpriority="high" decoding="async">
+        <span class="split__rule" aria-hidden="true"><span class="split__knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5 1.4-1.4L6.8 13h10.4l-2.6 2.6L16 17l5-5-5-5-1.4 1.4 2.6 2.6H6.8l2.6-2.6L8 7Z"/></svg></span></span>
+      </div>
+      <div class="split__side split__side--r">
+        <p class="split__word split__word--code">&lt;engineer&gt;</p>
+        <p class="split__desc">Systems, networks and open source: C++ and Python that hold up outside the notebook.</p>
+        <p class="split__note" aria-hidden="true">hello = parse_client_hello(pkt)
+ja4   = fingerprint(hello)
+assert ja4 == tshark(pkt)</p>
+      </div>
+    </div>
+
+    <div class="hero__body">
+      <h1>Yash Goyal</h1>
+      <p class="hero__role">I build systems that make sense outside the screen.</p>
+      <p class="hero__now"><span class="hero__dot" aria-hidden="true"></span>Joining Barclays as a Systematic Trading Intern in summer 2027. Lately: game-theoretic crowd coordination, TLS and QUIC fingerprinting, guardrails for AI agents that pay, and bug fixes in open-source tools.</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="/projects/">
+          View projects
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.6 19.6 12l-6.4 6.4-1.4-1.4 4-4H4.4v-2h11.4l-4-4 1.4-1.4Z"/></svg>
+        </a>
+        <a class="btn btn--outline" href="/assets/resume/Yash_Goyal_Resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 2v4a1 1 0 0 0 1 1h4v11H6V4h7Z"/></svg>
+          Résumé
+        </a>
       </div>
 
-      <div class="hero__body">
-        <p class="mono">Pre-final year · B.Tech&nbsp;CSE · IIT&nbsp;Gandhinagar</p>
-        <h1>Yash Goyal</h1>
-        <p class="hero__role">I build systems that make sense outside the screen.</p>
-        <p class="hero__lead">From the first idea to the final system, I care about the details that make something actually useful.</p>
-        <p class="hero__now"><span class="hero__dot" aria-hidden="true"></span>Joining Barclays as a Systematic Trading Intern in summer 2027. Lately: game-theoretic crowd coordination, TLS and QUIC fingerprinting, guardrails for AI agents that pay, and bug fixes in open-source tools.</p>
-
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="/projects/">
-            View projects
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.6 19.6 12l-6.4 6.4-1.4-1.4 4-4H4.4v-2h11.4l-4-4 1.4-1.4Z"/></svg>
-          </a>
-          <a class="btn btn--outline" href="/assets/resume/Yash_Goyal_Resume.pdf" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 2v4a1 1 0 0 0 1 1h4v11H6V4h7Z"/></svg>
-            Résumé
-          </a>
-        </div>
-
-        <div class="hero__socials">
-          <a href="mailto:yash.g@iitgn.ac.in">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm16 3.3-8 4.8-8-4.8V17h16V8.3ZM5.2 7 12 11.1 18.8 7H5.2Z"/></svg>
-            Email
-          </a>
-          <a href="https://github.com/YashG1836" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48 0-.24 0-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.64.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86 0 1.34-.01 2.42-.01 2.75 0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/yashg1836/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2 9.25h5.96V21H2V9.25Zm8.5 0h5.71v1.6h.08c.8-1.42 2.42-1.98 3.96-1.98 3.1 0 4.75 1.85 4.75 5.4V21h-5.95v-5.5c0-1.5-.36-2.66-1.76-2.66-1.37 0-1.84 1.1-1.84 2.6V21H10.5V9.25Z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://codeforces.com/profile/yash1836_" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.2 4.4 11.3a1 1 0 0 0 0 1.4l5.1 5.1 1.4-1.4-4.4-4.4 4.4-4.4-1.4-1.4Zm5 0-1.4 1.4 4.4 4.4-4.4 4.4 1.4 1.4 5.1-5.1a1 1 0 0 0 0-1.4l-5.1-5.1Z"/></svg>
-            Codeforces
-          </a>
-        </div>
+      <div class="hero__socials">
+        <a href="mailto:yash.g@iitgn.ac.in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm16 3.3-8 4.8-8-4.8V17h16V8.3ZM5.2 7 12 11.1 18.8 7H5.2Z"/></svg>
+          Email
+        </a>
+        <a href="https://github.com/YashG1836" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48 0-.24 0-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.64.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86 0 1.34-.01 2.42-.01 2.75 0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/yashg1836/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2 9.25h5.96V21H2V9.25Zm8.5 0h5.71v1.6h.08c.8-1.42 2.42-1.98 3.96-1.98 3.1 0 4.75 1.85 4.75 5.4V21h-5.95v-5.5c0-1.5-.36-2.66-1.76-2.66-1.37 0-1.84 1.1-1.84 2.6V21H10.5V9.25Z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://codeforces.com/profile/yash1836_" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.2 4.4 11.3a1 1 0 0 0 0 1.4l5.1 5.1 1.4-1.4-4.4-4.4 4.4-4.4-1.4-1.4Zm5 0-1.4 1.4 4.4 4.4-4.4 4.4 1.4 1.4 5.1-5.1a1 1 0 0 0 0-1.4l-5.1-5.1Z"/></svg>
+          Codeforces
+        </a>
       </div>
     </div>
 

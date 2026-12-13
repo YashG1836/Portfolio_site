@@ -11,16 +11,17 @@ no build step, no dependencies. What is in the repo is exactly what gets served.
 ├── CNAME                   custom domain for GitHub Pages
 ├── favicon.svg
 ├── robots.txt · sitemap.xml
-└── assets/
-    ├── css/style.css       the entire stylesheet
-    ├── js/main.js          theme, nav, scroll reveal, copy-to-clipboard
-    ├── js/projects.js      renders projects — you should never need to edit this
-    ├── data/projects.js    >>> ALL PROJECT + OPEN-SOURCE CONTENT LIVES HERE <<<
-    ├── img/                profile photo (webp + jpg), social card, app icon
-    ├── resume/             the PDF résumé
-    ├── reports/            project reports and posters
-    ├── sites/              the old HTML/CSS/JS demos, served directly
-    └── videos/
+├── assets/
+│   ├── css/style.css       the entire stylesheet
+│   ├── js/main.js          theme, nav, scroll reveal, hero seam, logo, copy-to-clipboard
+│   ├── js/projects.js      renders projects — you should never need to edit this
+│   ├── data/projects.js    >>> ALL PROJECT + OPEN-SOURCE CONTENT LIVES HERE <<<
+│   ├── img/                hero portrait + sketch, logo, social card, app icon
+│   ├── resume/             the PDF résumé
+│   ├── reports/            project reports and posters
+│   ├── sites/              the old HTML/CSS/JS demos, served directly
+│   └── videos/
+└── tools/hero/             scripts that make the hero and logo images (not used by the site)
 ```
 
 ---
@@ -119,29 +120,37 @@ These sections are written directly in HTML rather than generated from data: the
 or twice a year, and keeping them in the markup means they load with the page and are visible
 to search engines.
 
-### Replacing the profile photo
+### The hero portrait and the logo
 
-Crop the source once, then export the three sizes the page expects:
+The hero is one cut-out of you shown twice: a pen-and-ink drawing on the left and the photo on
+the right, with the seam following the pointer (`[data-split]` in `main.js`). The logo next to
+the name in the header is a small cut-out photo; `main.js` also draws it in monospace
+characters, which decode into the photo on the first page of a visit and come back while the
+name is hovered.
+
+All three images come from two photos of you. First cut each person out (macOS 14+):
 
 ```bash
-CROP="820x1025+400+320"       # width x height + xOffset + yOffset, 4:5 ratio
-SRC=assets/Profile_photo/pfp2.jpeg
-magick "$SRC" -crop $CROP +repage -resize 400x500  -strip -quality 80 assets/img/yash-400.webp
-magick "$SRC" -crop $CROP +repage -resize 800x1000 -strip -quality 80 assets/img/yash-800.webp
-magick "$SRC" -crop $CROP +repage -resize 800x1000 -strip -interlace Plane -quality 82 assets/img/yash-800.jpg
+swiftc -O tools/hero/cutout.swift -o /tmp/cutout
+/tmp/cutout hero-photo.jpg /tmp/portrait-cut.png /tmp/portrait-mask.png
+/tmp/cutout logo-photo.jpg /tmp/logo-cut.png /tmp/logo-mask.png
 ```
 
-Keep the 4:5 ratio and the filenames — both are referenced from the stylesheet.
+Then build the site images from the cut-outs (needs Pillow, numpy and ImageMagick):
 
-On desktop the photo sits in `.hero__frame`, where the lower half softens and dissolves
-into the page. That is two layers in `assets/css/style.css`: `.hero__veil`, a blurred copy of
-`yash-800.webp` masked so it only takes over toward the bottom, and `.hero__frame::after`,
-a gradient to the page colour. Both live inside the desktop media query, so the mobile
-avatar stays sharp and never downloads the second image. To show more or less of yourself,
-move the mask and gradient percentages; to change how soft it gets, change `blur(12px)`.
+```bash
+python3 tools/hero/make_assets.py /tmp/portrait-cut.png /tmp/logo-cut.png
+```
 
-The circular mobile version is positioned with `object-position` in `.hero__photo img`
-— adjust the vertical percentage if the face sits off-centre.
+That writes `assets/img/hero/portrait.webp` (the photo half), `assets/img/hero/sketch.webp`
+(the drawing, dark lines on white) and `assets/img/mark.webp` (the logo). The hero
+works best with a front-facing, waist-up photo; the logo crop in `make_assets.py` assumes the
+head is in the top-left of the cut-out, so adjust the `crop(...)` box for a different photo.
+
+In the stylesheet the drawing is multiplied onto a page-coloured layer so its white
+disappears; in dark mode a paper-coloured silhouette sits underneath, so it stays ink on paper
+instead of turning into a negative. The `researcher` / `<engineer>` text on either side is plain
+HTML in `index.html`.
 
 ---
 

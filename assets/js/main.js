@@ -108,6 +108,163 @@
     syncNav();
   }
 
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- hero: sketch | photo seam ----------------------------------------- */
+
+  /* The seam follows the pointer anywhere over the hero and eases back to the
+     middle when it leaves. On first paint it sweeps in from the right. */
+  var stage = document.querySelector("[data-split]");
+  if (stage) {
+    var seam = 50, seamTarget = 50, seamRaf = null;
+    var setSeam = function (v) { stage.style.setProperty("--split", v.toFixed(2) + "%"); };
+    var seamTick = function () {
+      seam += (seamTarget - seam) * 0.14;
+      if (Math.abs(seamTarget - seam) < 0.05) { seam = seamTarget; seamRaf = null; }
+      else seamRaf = requestAnimationFrame(seamTick);
+      setSeam(seam);
+    };
+    var seamTo = function (v) {
+      seamTarget = Math.max(4, Math.min(96, v));
+      if (!seamRaf) seamRaf = requestAnimationFrame(seamTick);
+    };
+    var heroEl = stage.closest(".hero") || stage;
+    heroEl.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      seamTo(((e.clientX - r.left) / r.width) * 100);
+    });
+    heroEl.addEventListener("pointerleave", function () { seamTo(50); });
+    if (!reduced) {
+      seam = 100; setSeam(100);
+      setTimeout(function () { seamTo(50); }, 450);
+    }
+  }
+
+  /* --- logo: portrait in monospace --------------------------------------- */
+
+  /* The mark is a small photo. The same photo is drawn in characters on the
+     canvas: it decodes into place on the first page of a visit, then hands
+     over to the photo, and comes back (shimmering) while the name is hovered. */
+  var mark = document.querySelector("[data-mark]");
+  var markCanvas = mark && mark.querySelector("canvas");
+  if (markCanvas && markCanvas.getContext) {
+    var markImg = mark.querySelector("img");
+    var RAMP = " .:-=+*#%@";
+    var NOISE = "<>/\\{}[]=+*#%@";
+    var cells = null, cols = 0, rows = 0, cw = 0, ch = 0, size = 0;
+    var mctx = markCanvas.getContext("2d");
+
+    var buildMark = function () {
+      size = mark.clientWidth;
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
+      markCanvas.width = Math.round(size * dpr);
+      markCanvas.height = Math.round(size * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ch = 2.9; cw = ch * 0.6;
+      cols = Math.ceil(size / cw); rows = Math.ceil(size / ch);
+      var off = document.createElement("canvas");
+      off.width = cols; off.height = rows;
+      var o = off.getContext("2d");
+      o.drawImage(markImg, 0, 0, cols, rows);
+      var d;
+      try { d = o.getImageData(0, 0, cols, rows).data; } catch (e) { return false; }
+      cells = [];
+      var tones = [];
+      for (var i = 0; i < cols * rows; i++) {
+        var v = d[i * 4 + 3] < 77 ? -1 : d[i * 4] / 255;
+        cells.push(v);
+        if (v >= 0) tones.push(v);
+      }
+      /* stretch the 5th-95th percentile to the full ramp: a photo this small
+         is mostly mid-greys, and a few stray highlights shouldn't set the range */
+      tones.sort(function (a, b) { return a - b; });
+      var lo = tones[Math.floor(tones.length * 0.05)] || 0;
+      var hi = tones[Math.floor(tones.length * 0.95)] || 1;
+      for (var j = 0; j < cells.length; j++) {
+        if (cells[j] >= 0) cells[j] = Math.max(0, Math.min(1, (cells[j] - lo) / Math.max(hi - lo, 0.01)));
+      }
+      return true;
+    };
+
+    /* noise: share of cells drawn as a random glyph instead of their tone */
+    var drawMark = function (noise) {
+      if (!cells) return;
+      var dark = root.getAttribute("data-theme") === "dark";
+      var n = RAMP.length - 1;
+      mctx.clearRect(0, 0, size, size);
+      mctx.fillStyle = getComputedStyle(root).getPropertyValue("--ink");
+      mctx.font = "500 " + (ch * 1.06).toFixed(2) + "px 'JetBrains Mono', ui-monospace, monospace";
+      mctx.textBaseline = "top";
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var l = cells[y * cols + x];
+          if (l < 0) continue;
+          var k = Math.round((dark ? l : 1 - l) * n);
+          var glyph = RAMP[k];
+          if (noise && Math.random() < noise) glyph = NOISE[(Math.random() * NOISE.length) | 0];
+          if (glyph !== " ") mctx.fillText(glyph, x * cw, y * ch);
+        }
+      }
+    };
+
+    var markTimer = null;
+    var stopMark = function () { if (markTimer) { clearInterval(markTimer); markTimer = null; } };
+    /* run `noise(t)` every 70ms until it returns null */
+    var animateMark = function (noise) {
+      stopMark();
+      var t0 = Date.now();
+      var step = function () {
+        var v = noise(Date.now() - t0);
+        if (v === null) { stopMark(); return; }
+        drawMark(v);
+      };
+      step();
+      markTimer = setInterval(step, 70);
+    };
+
+    var showAscii = function () {
+      mark.classList.add("is-ascii");
+      if (reduced) { stopMark(); drawMark(0); return; }
+      animateMark(function (t) { return t < 280 ? 0.6 * (1 - t / 280) : 0.035; });  // settle, then shimmer
+    };
+    var showPhoto = function () {
+      mark.classList.remove("is-ascii");
+      setTimeout(function () { if (!mark.classList.contains("is-ascii")) stopMark(); }, 400);
+    };
+
+    var startMark = function () {
+      if (!buildMark()) return;
+      drawMark(0);
+      var link = mark.closest("a") || mark;
+      link.addEventListener("pointerenter", showAscii);
+      link.addEventListener("pointerleave", showPhoto);
+      link.addEventListener("focus", showAscii);
+      link.addEventListener("blur", showPhoto);
+      new MutationObserver(function () { drawMark(0); })
+        .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+      var seen = false;
+      try { seen = sessionStorage.getItem("yg-mark") === "1"; sessionStorage.setItem("yg-mark", "1"); } catch (e) {}
+      if (reduced || seen) return;
+      mark.classList.add("is-ascii");
+      animateMark(function (t) {
+        if (t < 750) return 1 - t / 750;                       // decode
+        if (t < 1150) return 0;                                // hold
+        if (!(mark.closest("a") || mark).matches(":hover")) showPhoto();   // hand over to the photo
+        return null;
+      });
+    };
+
+    var fontReady = document.fonts && document.fonts.load
+      ? document.fonts.load("500 12px 'JetBrains Mono'").catch(function () {})
+      : Promise.resolve();
+    var imgReady = new Promise(function (res) {
+      if (markImg.complete && markImg.naturalWidth) res();
+      else { markImg.addEventListener("load", res); markImg.addEventListener("error", function () {}); }
+    });
+    Promise.all([fontReady, imgReady]).then(startMark);
+  }
+
   /* --- copy to clipboard ------------------------------------------------- */
 
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
