@@ -151,17 +151,17 @@
     var markImg = mark.querySelector("img");
     var RAMP = " .:-=+*#%@";
     var NOISE = "<>/\\{}[]=+*#%@";
-    var cells = null, cols = 0, rows = 0, cw = 0, ch = 0, size = 0;
+    var cells = null, cols = 0, rows = 0, cw = 0, ch = 0, mw = 0, mh = 0;
     var mctx = markCanvas.getContext("2d");
 
     var buildMark = function () {
-      size = mark.clientWidth;
+      mw = mark.clientWidth; mh = mark.clientHeight;
       var dpr = Math.min(window.devicePixelRatio || 1, 3);
-      markCanvas.width = Math.round(size * dpr);
-      markCanvas.height = Math.round(size * dpr);
+      markCanvas.width = Math.round(mw * dpr);
+      markCanvas.height = Math.round(mh * dpr);
       mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ch = 2.9; cw = ch * 0.6;
-      cols = Math.ceil(size / cw); rows = Math.ceil(size / ch);
+      cols = Math.ceil(mw / cw); rows = Math.ceil(mh / ch);
       var off = document.createElement("canvas");
       off.width = cols; off.height = rows;
       var o = off.getContext("2d");
@@ -191,7 +191,7 @@
       if (!cells) return;
       var dark = root.getAttribute("data-theme") === "dark";
       var n = RAMP.length - 1;
-      mctx.clearRect(0, 0, size, size);
+      mctx.clearRect(0, 0, mw, mh);
       mctx.fillStyle = getComputedStyle(root).getPropertyValue("--ink");
       mctx.font = "500 " + (ch * 1.06).toFixed(2) + "px 'JetBrains Mono', ui-monospace, monospace";
       mctx.textBaseline = "top";

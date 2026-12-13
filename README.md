@@ -124,7 +124,7 @@ to search engines.
 
 The hero is one cut-out of you shown twice: a pen-and-ink drawing on the left and the photo on
 the right, with the seam following the pointer (`[data-split]` in `main.js`). The logo next to
-the name in the header is a small cut-out photo; `main.js` also draws it in monospace
+the name in the header is the second photo, cut out and shrunk; `main.js` also draws it in monospace
 characters, which decode into the photo on the first page of a visit and come back while the
 name is hovered.
 
@@ -143,9 +143,8 @@ python3 tools/hero/make_assets.py /tmp/portrait-cut.png /tmp/logo-cut.png
 ```
 
 That writes `assets/img/hero/portrait.webp` (the photo half), `assets/img/hero/sketch.webp`
-(the drawing, dark lines on white) and `assets/img/mark.webp` (the logo). The hero
-works best with a front-facing, waist-up photo; the logo crop in `make_assets.py` assumes the
-head is in the top-left of the cut-out, so adjust the `crop(...)` box for a different photo.
+(the drawing, dark lines on white) and `assets/img/mark.webp` (the logo, the whole cut-out
+shrunk to 46px tall). Both photos work best waist-up; the hero one should face the camera.
 
 In the stylesheet the drawing is multiplied onto a page-coloured layer so its white
 disappears; in dark mode a paper-coloured silhouette sits underneath, so it stays ink on paper

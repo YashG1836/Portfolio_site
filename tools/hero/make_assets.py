@@ -5,7 +5,7 @@
 Both inputs are RGBA cut-outs (see cutout.swift). Writes:
     assets/img/hero/portrait.webp   B&W cut-out, the photo half of the hero
     assets/img/hero/sketch.webp     pen-and-ink drawing of the same cut-out (dark lines on white)
-    assets/img/mark.webp            small B&W head-and-shoulders for the logo
+    assets/img/mark.webp            small B&W cut-out for the logo (138px tall, shown at 46px)
 Needs Pillow, numpy and ImageMagick (`magick`) for the WebP encoding.
 """
 import subprocess, sys, tempfile, os
@@ -73,8 +73,8 @@ def main(portrait_cut, logo_cut):
     webp(bw(cut), f"{OUT}/hero/portrait.webp", "-quality", "84", "-define", "webp:alpha-quality=95")
     paper = Image.fromarray(255 - (sketch(cut) * 255).astype(np.uint8))      # dark lines on white
     webp(paper, f"{OUT}/hero/sketch.webp", "-resize", "80%", "-colorspace", "Gray", "-quality", "70")
-    logo = bw(trim(Image.open(logo_cut).convert("RGBA")), contrast=1.25).crop((28, 0, 318, 290))   # head and shoulders
-    webp(logo, f"{OUT}/mark.webp", "-resize", "120x120", "-quality", "85", "-define", "webp:alpha-quality=95")
+    logo = bw(trim(Image.open(logo_cut).convert("RGBA")), contrast=1.25)    # the whole cut-out, head to waist
+    webp(logo, f"{OUT}/mark.webp", "-resize", "x138", "-quality", "85", "-define", "webp:alpha-quality=95")
 
 
 if __name__ == "__main__":
